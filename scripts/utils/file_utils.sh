@@ -195,6 +195,9 @@ ADD_FROM_FW()
     FULL_DST="$DST_DIR/$CLEAN_PATH"
 
     if [[ -d "$FULL_SRC" ]]; then
+        if [[ -e "$FULL_DST" ]] && [[ "$FULL_SRC" -ef "$FULL_DST" ]]; then
+            return 0
+        fi
         if MERGE_SPLITS "$FULL_SRC" "$FULL_DST" "DIR_CONTENTS"; then
             return 0
         fi
@@ -210,6 +213,9 @@ ADD_FROM_FW()
     fi
 
     if [[ -f "$FULL_SRC" ]]; then
+        if [[ -e "$FULL_DST" ]] && [[ "$FULL_SRC" -ef "$FULL_DST" ]]; then
+            return 0
+        fi
         mkdir -p "$(dirname "$FULL_DST")"
         LOG "Adding file $CLEAN_PATH from $SOURCE"
         cp -f "$FULL_SRC" "$FULL_DST" || ERROR_EXIT "Copy failed: $CLEAN_PATH"
